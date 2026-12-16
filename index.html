@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Fã-site do Helloween: história, discografia completa com capas e tracklists, player global, integrantes, galeria e videoclipes oficiais.">
+<title>Helloween — Fã-site | Discografia, Player e Clipes Oficiais</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://archive.org">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="logo-link" href="#inicio" aria-label="Helloween — voltar ao início"><img src="assets/img/logo.png" alt="Logo do Helloween"></a>
+    <nav aria-label="Seções do site">
+      <a href="#historia">História</a>
+      <a href="#discografia">Discografia</a>
+      <a href="#integrantes">Integrantes</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#videoclipes">Videoclipes</a>
+    </nav>
+  </div>
+  <div class="player" aria-label="Player global de música">
+    <img class="player-cover" id="player-cover" src="assets/img/covers/keeper-1.jpg" alt="Capa do álbum da faixa atual">
+    <div class="player-info">
+      <div class="player-track" id="player-track">Escolha uma faixa</div>
+      <div class="player-album" id="player-album">Helloween · toque ▶ numa tracklist</div>
+    </div>
+    <button type="button" class="player-btn" id="btn-prev" aria-label="Faixa anterior">⏮</button>
+    <button type="button" class="player-btn" id="btn-play" aria-label="Tocar">▶</button>
+    <button type="button" class="player-btn" id="btn-next" aria-label="Próxima faixa">⏭</button>
+    <div class="progress-wrap">
+      <span class="time" id="time-current">0:00</span>
+      <input type="range" id="progress" min="0" max="1000" value="0" aria-label="Progresso da faixa">
+      <span class="time" id="time-duration">0:00</span>
+    </div>
+    <div class="volume-wrap">
+      <label for="volume" aria-label="Volume">🔊</label>
+      <input type="range" id="volume" min="0" max="100" value="85" aria-label="Volume">
+    </div>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-label="Helloween">
+    <img class="hero-img" src="assets/img/hero.jpg" alt="Helloween ao vivo com a formação Pumpkins United diante da plateia">
+    <div class="hero-overlay">
+      <img class="hero-logo" src="assets/img/logo.png" alt="Helloween">
+      <p class="hero-tag">Os pais do <b>power metal</b> · Hamburgo, desde 1984</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>17</strong><span>álbuns de estúdio</span></div>
+        <div class="stat"><strong>204</strong><span>faixas nas tracklists</span></div>
+        <div class="stat"><strong>109</strong><span>faixas no player</span></div>
+        <div class="stat"><strong>38</strong><span>clipes oficiais</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="#discografia">Ouvir a discografia</a>
+        <a class="btn ghost" href="#videoclipes">Ver os clipes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2 class="section-title">História <span>da abóbora</span></h2>
+    <div class="rule"></div>
+    <div class="bio-grid">
+      <div>
+        <p>O <strong>Helloween</strong> nasceu em <strong>Hamburgo, em 1984</strong>, da fusão de bandas locais de heavy metal. A primeira formação — Kai Hansen (guitarra e vocal), Michael Weikath (guitarra), Markus Grosskopf (baixo) e Ingo Schwichtenberg (bateria) — gravou o EP de estreia e <em>Walls of Jericho</em> (1985), speed metal rápido e melódico que já soava diferente de tudo na época.</p>
+        <p>Com a entrada do vocalista <strong>Michael Kiske</strong>, a banda lançou <em>Keeper of the Seven Keys Part I</em> (1987) e <em>Part II</em> (1988): os dois discos que praticamente <strong>inventaram o power metal melódico</strong> — guitarras gêmeas, refrões enormes, velocidade e fantasia. “Future World”, “Eagle Fly Free”, “Dr. Stein” e “I Want Out” viraram hinos do gênero.</p>
+        <p>Hansen saiu em 1989 para fundar o Gamma Ray; Kiske deixou a banda em 1993, após os experimentos de <em>Pink Bubbles Go Ape</em> e <em>Chameleon</em>. A chegada de <strong>Andi Deris</strong> (ex-Pink Cream 69) em 1994 deu início a uma nova era longa e produtiva: <em>Master of the Rings</em>, <em>The Time of the Oath</em>, <em>The Dark Ride</em> e uma sequência de álbuns que manteve o Helloween no topo do metal melódico por mais de duas décadas.</p>
+        <p>Em <strong>2017</strong>, o improvável aconteceu: a turnê <strong>Pumpkins United</strong> reuniu Kiske e Hansen à formação de Deris — três vocalistas, três guitarras, sete músicos. O álbum <em>Helloween</em> (2021) chegou ao nº 1 na Alemanha, e <em>Giants &amp; Monsters</em> (2025) confirmou que a reunião virou a formação definitiva da banda.</p>
+      </div>
+      <figure class="bio-photo">
+        <img src="assets/img/pumpkins-united.jpg" alt="Formação Pumpkins United do Helloween reunida" loading="lazy">
+        <figcaption>A formação Pumpkins United: Deris, Kiske, Hansen, Weikath, Grosskopf, Gerstner e Löble.</figcaption>
+      </figure>
+    </div>
+    <div class="timeline" aria-label="Linha do tempo">
+      <div><b>1984</b><p>Fundação em Hamburgo; EP de estreia no ano seguinte.</p></div>
+      <div><b>1985</b><p><em>Walls of Jericho</em>, com Kai Hansen nos vocais.</p></div>
+      <div><b>1987–1988</b><p><em>Keeper of the Seven Keys I e II</em> com Michael Kiske: nasce o power metal.</p></div>
+      <div><b>1989</b><p>Kai Hansen sai e funda o Gamma Ray; entra Roland Grapow.</p></div>
+      <div><b>1993–1994</b><p>Kiske deixa a banda; Andi Deris assume os vocais em <em>Master of the Rings</em>.</p></div>
+      <div><b>1995</b><p>Morre Ingo Schwichtenberg, baterista original — para sempre lembrado pelos fãs. 🕯️</p></div>
+      <div><b>2000–2005</b><p><em>The Dark Ride</em>, a entrada de Sascha Gerstner e Dani Löble e o retorno à saga Keeper em <em>The Legacy</em>.</p></div>
+      <div><b>2017</b><p>Turnê Pumpkins United: Kiske e Hansen de volta, ao lado de Deris.</p></div>
+      <div><b>2021</b><p>Álbum <em>Helloween</em> do septeto, nº 1 na Alemanha.</p></div>
+      <div><b>2025</b><p><em>Giants &amp; Monsters</em>, o 17º álbum de estúdio, lançado em 29 de agosto.</p></div>
+    </div>
+  </section>
+
+  <section id="discografia">
+    <h2 class="section-title">Discografia <span>completa</span></h2>
+    <p class="section-sub">Os 17 álbuns de estúdio em ordem cronológica — mais o álbum de covers <em>Metal Jukebox</em>. Clique numa capa para descer até a tracklist; toque no botão vermelho para ouvir no player fixo do topo. Faixas com ▶ têm clipe oficial incorporado na página.</p>
+    <div class="filters" role="group" aria-label="Filtrar por era">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" class="filter-btn" data-filter="hansen" aria-pressed="false">Era Hansen</button>
+      <button type="button" class="filter-btn" data-filter="kiske" aria-pressed="false">Era Kiske</button>
+      <button type="button" class="filter-btn" data-filter="deris" aria-pressed="false">Era Deris</button>
+      <button type="button" class="filter-btn" data-filter="united" aria-pressed="false">Pumpkins United</button>
+    </div>
+    <div class="covers-grid" id="covers-grid"></div>
+    <div id="albums"></div>
+  </section>
+
+  <section id="integrantes">
+    <h2 class="section-title">Integrantes</h2>
+    <p class="section-sub">A formação atual do septeto Pumpkins United — e quem fez parte da história.</p>
+    <div class="members-grid">
+      <article class="member"><img src="assets/img/members/andi-deris.jpg" alt="Andi Deris cantando ao vivo" loading="lazy"><div class="member-body"><h3>Andi Deris</h3><p class="member-role">Vocal · desde 1994</p><p>Ex-Pink Cream 69, assumiu o microfone após a saída de Kiske e comandou a banda por mais de duas décadas, de <em>Master of the Rings</em> a <em>My God-Given Right</em> — e segue como uma das três vozes do septeto.</p></div></article>
+      <article class="member"><img src="assets/img/members/michael-kiske.jpg" alt="Michael Kiske cantando ao vivo" loading="lazy"><div class="member-body"><h3>Michael Kiske</h3><p class="member-role">Vocal · 1986–1993 · desde 2017</p><p>A voz dos dois <em>Keeper of the Seven Keys</em> e referência absoluta do power metal. Voltou na reunião Pumpkins United depois de 24 anos.</p></div></article>
+      <article class="member"><img src="assets/img/members/kai-hansen.jpg" alt="Kai Hansen tocando guitarra ao vivo" loading="lazy"><div class="member-body"><h3>Kai Hansen</h3><p class="member-role">Guitarra e vocal · 1984–1989 · desde 2017</p><p>Fundador, vocalista original e autor de “I Want Out”. Saiu para criar o Gamma Ray e retornou na reunião, completando o trio de guitarras.</p></div></article>
+      <article class="member"><img src="assets/img/members/michael-weikath.jpg" alt="Michael Weikath tocando guitarra ao vivo" loading="lazy"><div class="member-body"><h3>Michael Weikath</h3><p class="member-role">Guitarra · desde 1984</p><p>Fundador e principal guardião da identidade da banda: autor de “Eagle Fly Free”, “Future World” e “Keeper of the Seven Keys”.</p></div></article>
+      <article class="member"><img src="assets/img/members/markus-grosskopf.jpg" alt="Markus Grosskopf tocando baixo ao vivo" loading="lazy"><div class="member-body"><h3>Markus Grosskopf</h3><p class="member-role">Baixo · desde 1984</p><p>Fundador e único membro presente em absolutamente todos os álbuns e turnês da banda.</p></div></article>
+      <article class="member"><img src="assets/img/members/sascha-gerstner.jpg" alt="Sascha Gerstner tocando guitarra ao vivo" loading="lazy"><div class="member-body"><h3>Sascha Gerstner</h3><p class="member-role">Guitarra · desde 2003</p><p>Entrou em <em>Rabbit Don't Come Easy</em> e virou peça central do som moderno da banda, como guitarrista e compositor.</p></div></article>
+      <article class="member"><img src="assets/img/members/dani-loble.jpg" alt="Dani Löble tocando bateria ao vivo" loading="lazy"><div class="member-body"><h3>Dani Löble</h3><p class="member-role">Bateria · desde 2005</p><p>Estreou em <em>Keeper of the Seven Keys: The Legacy</em> e é o baterista mais longevo da história do Helloween.</p></div></article>
+    </div>
+    <h3 class="sub-title">Ex-integrantes</h3>
+    <div class="members-grid">
+      <article class="member memorial"><img src="assets/img/members/ingo-schwichtenberg.jpg" alt="Ingo Schwichtenberg, baterista original do Helloween" loading="lazy"><div class="member-body"><h3>Ingo Schwichtenberg 🕯️</h3><p class="member-role">Bateria · 1984–1993 · 1965–1995</p><p>Baterista original e coautor do som dos <em>Keeper</em>. Sua energia por trás dos bumbos definiu o power metal. Faleceu em 1995 e é homenageado pela banda e pelos fãs até hoje.</p></div></article>
+      <article class="member"><img src="assets/img/members/roland-grapow.jpg" alt="Roland Grapow tocando guitarra ao vivo" loading="lazy"><div class="member-body"><h3>Roland Grapow</h3><p class="member-role">Guitarra · 1989–2001</p><p>Substituiu Hansen e gravou da era Kiske final até <em>The Dark Ride</em>. Depois fundou o Masterplan.</p></div></article>
+      <article class="member"><img src="assets/img/members/uli-kusch.jpg" alt="Uli Kusch, ex-baterista do Helloween" loading="lazy"><div class="member-body"><h3>Uli Kusch</h3><p class="member-role">Bateria · 1994–2001</p><p>Estreou com Deris em <em>Master of the Rings</em> e tocou até <em>The Dark Ride</em>, quando saiu junto com Grapow.</p></div></article>
+      <article class="member"><img src="assets/img/members/mark-cross.jpg" alt="Mark Cross tocando bateria" loading="lazy"><div class="member-body"><h3>Mark Cross</h3><p class="member-role">Bateria · 2001–2003</p><p>Gravou parte de <em>Rabbit Don't Come Easy</em> antes de problemas de saúde o afastarem da banda.</p></div></article>
+      <article class="member"><img src="assets/img/members/stefan-schwarzmann.jpg" alt="Stefan Schwarzmann tocando bateria" loading="lazy"><div class="member-body"><h3>Stefan Schwarzmann</h3><p class="member-role">Bateria · 2003–2005</p><p>Completou <em>Rabbit Don't Come Easy</em> e fez a turnê do álbum, antes da chegada de Dani Löble.</p></div></article>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <h2 class="section-title">Galeria</h2>
+    <p class="section-sub">Toque numa foto para ampliar.</p>
+    <div class="gallery">
+      <figure><button type="button" data-lightbox="assets/img/gallery/live-pumpkin.jpg" data-caption="A abóbora gigante no palco do Helloween"><img src="assets/img/gallery/live-pumpkin.jpg" alt="Palco do Helloween com abóbora gigante iluminada" loading="lazy"></button><figcaption>A abóbora gigante no palco.</figcaption></figure>
+      <figure><button type="button" data-lightbox="assets/img/gallery/keeper-era.jpg" data-caption="A formação clássica da era Keeper of the Seven Keys"><img src="assets/img/gallery/keeper-era.jpg" alt="Formação clássica do Helloween nos anos 1980" loading="lazy"></button><figcaption>A formação clássica da era Keeper.</figcaption></figure>
+      <figure><button type="button" data-lightbox="assets/img/gallery/pumpkins-stage.jpg" data-caption="O septeto Pumpkins United no palco"><img src="assets/img/gallery/pumpkins-stage.jpg" alt="Septeto Pumpkins United posando no palco" loading="lazy"></button><figcaption>O septeto Pumpkins United.</figcaption></figure>
+      <figure><button type="button" data-lightbox="assets/img/gallery/live-stage.jpg" data-caption="Formação Pumpkins United em foto promocional"><img src="assets/img/gallery/live-stage.jpg" alt="Foto promocional da formação Pumpkins United" loading="lazy"></button><figcaption>Pumpkins United em foto promocional.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="videoclipes">
+    <h2 class="section-title">Videoclipes <span>oficiais</span></h2>
+    <p class="section-sub">38 vídeos dos canais oficiais do Helloween e da Reigning Phoenix Music, incorporados na página — um por vez, sem abrir o YouTube. Abrir um clipe pausa o player de áudio do topo.</p>
+    <div class="video-stage" id="video-stage" hidden></div>
+    <div class="videos-grid" id="videos-grid"></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar foto">✕</button>
+  <figure><img id="lightbox-img" src="assets/img/gallery/live-pumpkin.jpg" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+</div>
+
+<footer>
+  <img src="assets/img/logo.png" alt="Logo do Helloween">
+  <div class="footer-links">
+    <a href="https://www.helloween.org/" target="_blank" rel="noopener">Site oficial</a>
+    <a href="https://www.youtube.com/@helloween" target="_blank" rel="noopener">YouTube oficial</a>
+    <a href="https://www.instagram.com/helloweenofficial" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/helloweenofficial" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p>Fã-site sem fins lucrativos, feito por fã para fãs. Áudios do player: arquivos MP3 públicos do <a href="https://archive.org" target="_blank" rel="noopener">Archive.org</a> (faixas sem fonte confirmada aparecem como “Áudio indisponível”). Vídeos: canais oficiais do Helloween e da Reigning Phoenix Music no YouTube, incorporados via youtube-nocookie. Capas e dados dos álbuns: MusicBrainz / Cover Art Archive.</p>
+  <p>Unofficial fan site. Audio streams from public Archive.org items; videos embedded from the official Helloween and Reigning Phoenix Music YouTube channels. All rights belong to the band and their labels. 🎃</p>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
