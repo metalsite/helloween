@@ -15,15 +15,24 @@ coversEl.innerHTML=albums.map(function(a,ai){
 }).join('');
 albumsEl.innerHTML=albums.map(function(a,ai){
  var withAudio=a.tracks.filter(function(t){return t.audio;}).length;
+ var videoOnly=a.tracks.filter(function(t){return !t.audio&&t.video;}).length;
+ var uncovered=a.tracks.length-withAudio-videoOnly;
  var hasSegment=a.tracks.some(function(t){return t.audio&&typeof t.start==='number';});
- var note=withAudio===a.tracks.length?'Todas as faixas com áudio no player do topo.'
-   :withAudio>0?withAudio+' de '+a.tracks.length+' faixas com áudio confirmado no Archive.org; as demais seguem como “Áudio indisponível”.'
-   :'Sem fonte de áudio por faixa confirmada no Archive.org — faixas marcadas como “Áudio indisponível”. Os clipes oficiais marcados com ▶ tocam na página.';
+ var note;
+ if(withAudio===a.tracks.length)note='Todas as faixas com áudio no player do topo.';
+ else if(withAudio>0)note=withAudio+' de '+a.tracks.length+' faixas no player do topo (Archive.org); as outras '+videoOnly+' tocam pelo áudio/vídeo oficial do YouTube incorporado na própria faixa (▶).';
+ else note='Sem MP3 por faixa no Archive.org: as '+videoOnly+' faixas tocam pelo áudio/vídeo oficial do YouTube incorporado na própria faixa (▶).';
+ if(uncovered>0)note+=' '+uncovered+' faixa(s) sem fonte oficial confirmada seguem como “Áudio indisponível”.';
  if(hasSegment&&withAudio>0)note+=' Algumas faixas disponíveis tocam no trecho correspondente do arquivo do álbum no Archive.org.';
  var tracks=a.tracks.map(function(t,ti){
   var play=t.audio?'<button type="button" class="track-play" data-play="'+trackKey(ai,ti)+'" aria-label="Tocar '+esc(t.title)+' de '+esc(a.title)+'">▶</button>'
-                    :'<span class="no-audio" title="Sem fonte de áudio confirmada">Áudio indisponível</span>';
-  var vid=t.video?'<button type="button" class="video-btn" data-video="'+t.video+'" data-video-title="'+esc(t.title)+'" aria-label="Assistir ao vídeo oficial de '+esc(t.title)+'">▶ clipe</button>':'';
+                    :(t.video?'':'<span class="no-audio" title="Sem fonte de áudio confirmada">Áudio indisponível</span>');
+  var vid='';
+  if(t.video){
+   var vt=t.video_type||'Videoclipe oficial';
+   var chip=vt==='Áudio oficial'?'▶ áudio oficial':vt==='Lyric video oficial'?'▶ lyric video':vt==='Track video oficial'?'▶ track video':'▶ clipe';
+   vid='<button type="button" class="video-btn'+(vt==='Áudio oficial'?' audio-official':'')+'" data-video="'+t.video+'" data-video-title="'+esc(t.title)+'" aria-label="Ouvir '+esc(t.title)+' — '+esc(vt.toLowerCase())+' do YouTube incorporado na página">'+chip+'</button>';
+  }
   return '<li class="track" id="track-'+ai+'-'+ti+'"><span class="track-num">'+(ti+1)+'</span>'+play
    +'<span class="track-name">'+esc(t.title)+'</span>'+vid+'<span class="track-dur">'+esc(t.dur)+'</span></li>'
    +'<li class="video-slot" id="slot-'+ai+'-'+ti+'" hidden></li>';
