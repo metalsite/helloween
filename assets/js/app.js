@@ -15,9 +15,11 @@ coversEl.innerHTML=albums.map(function(a,ai){
 }).join('');
 albumsEl.innerHTML=albums.map(function(a,ai){
  var withAudio=a.tracks.filter(function(t){return t.audio;}).length;
+ var hasSegment=a.tracks.some(function(t){return t.audio&&typeof t.start==='number';});
  var note=withAudio===a.tracks.length?'Todas as faixas com áudio no player do topo.'
-   :withAudio>0?withAudio+' de '+a.tracks.length+' faixas com áudio confirmado no Archive.org.'
+   :withAudio>0?withAudio+' de '+a.tracks.length+' faixas com áudio confirmado no Archive.org; as demais seguem como “Áudio indisponível”.'
    :'Sem fonte de áudio por faixa confirmada no Archive.org — faixas marcadas como “Áudio indisponível”. Os clipes oficiais marcados com ▶ tocam na página.';
+ if(hasSegment&&withAudio>0)note+=' Algumas faixas disponíveis tocam no trecho correspondente do arquivo do álbum no Archive.org.';
  var tracks=a.tracks.map(function(t,ti){
   var play=t.audio?'<button type="button" class="track-play" data-play="'+trackKey(ai,ti)+'" aria-label="Tocar '+esc(t.title)+' de '+esc(a.title)+'">▶</button>'
                     :'<span class="no-audio" title="Sem fonte de áudio confirmada">Áudio indisponível</span>';
@@ -73,7 +75,9 @@ var progress=document.getElementById('progress'),volume=document.getElementById(
 var elTrack=document.getElementById('player-track'),elAlbum=document.getElementById('player-album'),elCover=document.getElementById('player-cover');
 var elCur=document.getElementById('time-current'),elDur=document.getElementById('time-duration');
 var current=-1; // index in flat
+var segStart=0,segEnd=null,segAdvanced=false;
 function fmt(s){if(!isFinite(s)||s<0)return'0:00';s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function segDur(){return segEnd!=null?segEnd-segStart:(audio.duration||0);}
 function markPlaying(){
  document.querySelectorAll('.track.playing').forEach(function(el){el.classList.remove('playing');});
  document.querySelectorAll('[data-play]').forEach(function(b){b.textContent='▶';});
@@ -87,6 +91,9 @@ function markPlaying(){
 function load(idx,autoplay){
  if(idx<0||idx>=flat.length)return;
  current=idx;var f=flat[idx],a=albums[f.ai],t=a.tracks[f.ti];
+ segStart=typeof t.start==='number'?t.start:0;
+ segEnd=typeof t.end==='number'?t.end:null;
+ segAdvanced=false;
  audio.src=t.audio;audio.preload='auto';
  elTrack.textContent=t.title;elAlbum.textContent=a.title+' · '+a.year;elCover.src=a.cover;elCover.alt='Capa de '+a.title;
  progress.value=0;elCur.textContent='0:00';elDur.textContent=t.dur||'0:00';
@@ -118,19 +125,31 @@ btnPlay.addEventListener('click',function(){
 });
 btnNext.addEventListener('click',function(){if(current<flat.length-1)load(current+1,true);});
 btnPrev.addEventListener('click',function(){
- if(audio.currentTime>4){audio.currentTime=0;return;}
+ if(audio.currentTime-segStart>4){audio.currentTime=segStart;return;}
  if(current>0)load(current-1,true);
 });
 audio.addEventListener('play',markPlaying);
 audio.addEventListener('pause',markPlaying);
-audio.addEventListener('ended',function(){if(current<flat.length-1)load(current+1,true);else markPlaying();});
-audio.addEventListener('loadedmetadata',function(){elDur.textContent=fmt(audio.duration);});
+function advance(){
+ if(segAdvanced)return;segAdvanced=true;
+ if(current<flat.length-1)load(current+1,true);else markPlaying();
+}
+audio.addEventListener('ended',advance);
+audio.addEventListener('loadedmetadata',function(){
+ elDur.textContent=fmt(segDur());
+ if(segEnd!=null&&(audio.currentTime<segStart-1||audio.currentTime>segEnd)){
+  try{audio.currentTime=segStart;}catch(e){}
+ }
+});
 audio.addEventListener('timeupdate',function(){
- elCur.textContent=fmt(audio.currentTime);
- if(audio.duration)progress.value=Math.round(audio.currentTime/audio.duration*1000);
+ if(segEnd!=null&&audio.currentTime>=segEnd-0.2){advance();return;}
+ var elapsed=Math.max(0,audio.currentTime-segStart),dur=segDur();
+ elCur.textContent=fmt(elapsed);
+ if(dur)progress.value=Math.round(Math.min(1,elapsed/dur)*1000);
 });
 progress.addEventListener('input',function(){
- if(audio.duration){audio.currentTime=progress.value/1000*audio.duration;elCur.textContent=fmt(audio.currentTime);}
+ var dur=segDur();
+ if(dur){audio.currentTime=segStart+progress.value/1000*dur;elCur.textContent=fmt(audio.currentTime-segStart);}
 });
 volume.addEventListener('input',function(){audio.volume=volume.value/100;});
 audio.volume=volume.value/100;
