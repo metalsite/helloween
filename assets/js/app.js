@@ -85,6 +85,10 @@ var elTrack=document.getElementById('player-track'),elAlbum=document.getElementB
 var elCur=document.getElementById('time-current'),elDur=document.getElementById('time-duration');
 var current=-1; // index in flat
 var segStart=0,segEnd=null,segAdvanced=false;
+var pageTitle=document.title;
+/* Faixa de abertura escolhida: toca na primeira interação genérica do visitante. */
+var introIndex=flat.findIndex(function(f){return albums[f.ai].tracks[f.ti].title==='Eagle Fly Free';});
+var introPending=introIndex>=0;
 function fmt(s){if(!isFinite(s)||s<0)return'0:00';s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function segDur(){return segEnd!=null?segEnd-segStart:(audio.duration||0);}
 function markPlaying(){
@@ -93,29 +97,53 @@ function markPlaying(){
  if(current>=0){
   var f=flat[current],li=document.getElementById('track-'+f.ai+'-'+f.ti);
   if(li){li.classList.add('playing');var b=li.querySelector('[data-play]');if(b)b.textContent=audio.paused?'▶':'❚❚';}
- }
+  document.title=(audio.paused?'':'▶ ')+albums[f.ai].tracks[f.ti].title+' — Helloween';
+ }else document.title=pageTitle;
  btnPlay.textContent=audio.paused?'▶':'❚❚';
  btnPlay.setAttribute('aria-label',audio.paused?'Tocar':'Pausar');
 }
-function load(idx,autoplay){
- if(idx<0||idx>=flat.length)return;
+function load(idx,autoplay,preload){
+ if(idx<0||idx>=flat.length)return null;
  current=idx;var f=flat[idx],a=albums[f.ai],t=a.tracks[f.ti];
  segStart=typeof t.start==='number'?t.start:0;
  segEnd=typeof t.end==='number'?t.end:null;
  segAdvanced=false;
- audio.src=t.audio;audio.preload='auto';
+ audio.preload=preload||'auto';audio.src=t.audio;
  elTrack.textContent=t.title;elAlbum.textContent=a.title+' · '+a.year;elCover.src=a.cover;elCover.alt='Capa de '+a.title;
  progress.value=0;elCur.textContent='0:00';elDur.textContent=t.dur||'0:00';
- document.title='▶ '+t.title+' — Helloween';
- if(autoplay){var p=audio.play();if(p&&p.catch)p.catch(function(){});}
+ var p=null;
+ if(autoplay){p=audio.play();if(p&&p.catch)p.catch(function(){});}
  markPlaying();
+ return p;
 }
 function toggleTrack(ai,ti){
  var idx=flat.findIndex(function(f){return f.ai===ai&&f.ti===ti;});
  if(idx<0)return;
- if(idx===current){if(audio.paused){audio.play();}else{audio.pause();}markPlaying();}
+ if(idx===current){if(audio.paused){if(audio.error)load(idx,true);else audio.play();}else{audio.pause();}markPlaying();}
  else load(idx,true);
 }
+function playIntro(reloaded){
+ var p=(audio.error&&!reloaded)?load(introIndex,true):audio.play();
+ if(p&&p.catch)p.catch(function(err){
+  if(current!==introIndex||!audio.paused)return;
+  /* Pré-carga falhou: recarrega a faixa uma vez, ainda nesta interação. */
+  if(err&&err.name==='NotSupportedError'&&!reloaded){playIntro(true);return;}
+  /* Se o navegador ainda barrar o som, tenta de novo na próxima interação. */
+  if(err&&err.name==='NotAllowedError')introPending=true;
+ });
+ markPlaying();
+}
+function startIntroOnFirstInteraction(e){
+ if(!introPending)return;
+ introPending=false; /* uma única vez por visita, mesmo se pausar depois */
+ var target=e.target;
+ /* Play de outra faixa, vídeo ou controle do player: a escolha do visitante manda. */
+ if(target&&target.closest&&target.closest('[data-play],[data-video],.player button,.player input,.player label'))return;
+ if(current!==introIndex||!audio.paused)return;
+ playIntro(false);
+}
+document.addEventListener('pointerdown',startIntroOnFirstInteraction,true);
+document.addEventListener('click',startIntroOnFirstInteraction);
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-play]');
  if(b){var p=b.getAttribute('data-play').split(':');toggleTrack(+p[0],+p[1]);return;}
@@ -129,15 +157,15 @@ document.addEventListener('pointerover',function(e){
  if(t.audio&&!b.dataset.preloaded){b.dataset.preloaded='1';var l=document.createElement('link');l.rel='preload';l.as='audio';l.href=t.audio;document.head.appendChild(l);}
 });
 btnPlay.addEventListener('click',function(){
- if(current<0){load(0,true);return;}
- if(audio.paused)audio.play();else audio.pause();markPlaying();
+ if(current<0){load(introIndex>=0?introIndex:0,true);return;}
+ if(audio.paused){if(audio.error)load(current,true);else audio.play();}else audio.pause();markPlaying();
 });
 btnNext.addEventListener('click',function(){if(current<flat.length-1)load(current+1,true);});
 btnPrev.addEventListener('click',function(){
  if(audio.currentTime-segStart>4){audio.currentTime=segStart;return;}
  if(current>0)load(current-1,true);
 });
-audio.addEventListener('play',markPlaying);
+audio.addEventListener('play',function(){introPending=false;markPlaying();});
 audio.addEventListener('pause',markPlaying);
 function advance(){
  if(segAdvanced)return;segAdvanced=true;
@@ -206,5 +234,6 @@ function closeLB(){lightbox.classList.remove('open');}
 document.getElementById('lightbox-close').addEventListener('click',closeLB);
 lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeLB();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();closeVideo();}});
-markPlaying();
+/* Eagle Fly Free já entra selecionada (pausada) no player, com capa e destaque. */
+if(introIndex>=0)load(introIndex,false,'metadata');else markPlaying();
 })();
