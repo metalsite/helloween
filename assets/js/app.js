@@ -237,3 +237,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLB();c
 /* Eagle Fly Free já entra selecionada (pausada) no player, com capa e destaque. */
 if(introIndex>=0)load(introIndex,false,'metadata');else markPlaying();
 })();
+/* ---------- botão voltar ao topo (abóbora) ---------- */
+(function(){
+ var btn=document.getElementById('back-to-top');
+ if(!btn)return;
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function toggle(){
+  var show=window.scrollY>400;
+  if(show&&btn.hidden){btn.hidden=false;requestAnimationFrame(function(){btn.classList.add('show');});}
+  else if(!show){btn.classList.remove('show');btn.hidden=true;}
+ }
+ window.addEventListener('scroll',toggle,{passive:true});
+ toggle();
+ btn.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+ });
+})();
